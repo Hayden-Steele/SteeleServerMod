@@ -9,6 +9,9 @@ import hsteele.steeleservermod.Steeleservermod;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionLevel;
 
 public class RegisterCommands {
     public static void register() {
@@ -19,7 +22,8 @@ public class RegisterCommands {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> {
 
             LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("steeleserver")
-                    .requires(Commands.hasPermission(Commands.LEVEL_OWNERS));
+                    .requires(Commands.hasPermission(new PermissionCheck.Require(
+                            new Permission.HasCommandLevel(PermissionLevel.OWNERS))));
 
             command.then(RunCommand.register());
             command.then(AFKCommand.register());

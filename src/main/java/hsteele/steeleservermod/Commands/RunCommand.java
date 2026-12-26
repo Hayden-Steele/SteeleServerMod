@@ -8,6 +8,9 @@ import hsteele.steeleservermod.Steeleservermod;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionLevel;
 
 import java.io.File;
 import java.io.IOException;
@@ -35,7 +38,8 @@ public class RunCommand {
         }
 
         LiteralArgumentBuilder<net.minecraft.commands.CommandSourceStack> runCommand = Commands.literal("run")
-                .requires(Commands.hasPermission(Commands.LEVEL_OWNERS));
+                .requires(Commands.hasPermission(new PermissionCheck.Require(
+                        new Permission.HasCommandLevel(PermissionLevel.OWNERS))));
 
         for (String script : scripts) {
             runCommand.then(Commands.literal(script)

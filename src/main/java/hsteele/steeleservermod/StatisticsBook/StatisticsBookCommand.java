@@ -12,6 +12,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.permissions.Permission;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.network.Filterable;
 import net.minecraft.stats.Stats;
@@ -41,7 +44,8 @@ public class StatisticsBookCommand {
         supportedStats = getStaticIdentifiersFromStats().toArray(new Identifier[0]);
 
         LiteralArgumentBuilder<CommandSourceStack> statsCommand = Commands.literal("stats")
-                .requires(Commands.hasPermission(Commands.LEVEL_ADMINS));
+                .requires(Commands.hasPermission(new PermissionCheck.Require(
+                        new Permission.HasCommandLevel(PermissionLevel.ADMINS))));
 
         for (Identifier stat : supportedStats) {
 
